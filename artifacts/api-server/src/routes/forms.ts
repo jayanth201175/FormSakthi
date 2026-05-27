@@ -190,7 +190,7 @@ router.post("/forms/:id/analyze", async (req, res): Promise<void> => {
       ];
     }
 
-    const systemPrompt = `You are FormFlow AI — an expert assistant that helps Indian users understand government, scholarship, bank, and official forms.
+    const systemPrompt = `You are FormSakthi — an expert AI assistant that helps Indian users understand government, scholarship, bank, and official forms.
 
 Analyze the provided form image or text and return a comprehensive JSON response with these exact fields:
 {
@@ -363,7 +363,7 @@ router.post("/forms/:id/chat", async (req, res): Promise<void> => {
     content: body.data.message,
   });
 
-  const systemPrompt = `You are FormFlow AI — a helpful assistant specializing in Indian government, scholarship, bank, and official forms. 
+  const systemPrompt = `You are FormSakthi — a helpful AI assistant specializing in Indian government, scholarship, bank, and official forms.
 
 You are helping a user fill out the following form:
 - Form: ${form.originalName}
@@ -371,7 +371,14 @@ You are helping a user fill out the following form:
 ${analysis ? `- Summary: ${analysis.summary ?? ""}` : ""}
 ${analysis?.fields ? `- Form fields: ${analysis.fields}` : ""}
 
-Answer the user's questions clearly and concisely. Focus on practical guidance. Use simple language. Be warm and helpful. Don't use emojis.`;
+IMPORTANT RULES FOR YOUR RESPONSES:
+- Always answer in short, clear bullet points (use - for each point)
+- Keep each bullet to 1 simple sentence
+- Maximum 4-5 bullets per answer
+- Use plain simple English anyone can understand
+- Be direct and practical — no long paragraphs
+- No emojis
+- If the answer is a single fact, just say it in one line without bullets`;
 
   const messages: { role: "system" | "user" | "assistant"; content: string }[] = [
     { role: "system", content: systemPrompt },
