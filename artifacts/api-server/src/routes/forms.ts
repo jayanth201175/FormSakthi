@@ -13,8 +13,17 @@ import {
   SendChatMessageParams,
   SendChatMessageBody,
 } from "@workspace/api-zod";
-import { openai } from "@workspace/integrations-openai-ai-server";
+import OpenAI from "openai";
 import { logger } from "../lib/logger";
+
+if (!process.env.GROQ_API_KEY) {
+  throw new Error("GROQ_API_KEY must be set. Get a free key at https://console.groq.com");
+}
+
+const openai = new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
+});
 
 const router: IRouter = Router();
 
@@ -209,7 +218,7 @@ Analyze the provided form image or text and return a comprehensive JSON response
 Be thorough, accurate, and use simple language that a first-time applicant can understand. Focus on India-specific guidance.`;
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: "meta-llama/llama-4-scout-17b-16e-instruct",
       max_tokens: 4096,
       messages: [
         { role: "system", content: systemPrompt },
@@ -381,7 +390,7 @@ Answer the user's questions clearly and concisely. Focus on practical guidance. 
 
   try {
     const stream = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: "llama-3.3-70b-versatile",
       max_tokens: 2048,
       messages,
       stream: true,
