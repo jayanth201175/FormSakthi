@@ -1,22 +1,29 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: FormFlow AI - Indian form guidance platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: forms
+    description: Form upload and management
+  - name: analyses
+    description: AI form analysis
+  - name: chat
+    description: AI chat assistant
+  - name: dashboard
+    description: Dashboard and stats
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +31,254 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /forms:
+    get:
+      operationId: listForms
+      tags: [forms]
+      summary: List all uploaded forms
+      responses:
+        "200":
+          description: List of forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Form"
+
+  /forms/{id}:
+    get:
+      operationId: getForm
+      tags: [forms]
+      summary: Get a specific form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Form details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Form"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteForm
+      tags: [forms]
+      summary: Delete a form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /forms/{id}/analyze:
+    post:
+      operationId: analyzeForm
+      tags: [analyses]
+      summary: Trigger AI analysis of an uploaded form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FormAnalysis"
+
+  /forms/{id}/analysis:
+    get:
+      operationId: getFormAnalysis
+      tags: [analyses]
+      summary: Get the analysis for a form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FormAnalysis"
+        "404":
+          description: Not found
+
+  /forms/{id}/chat:
+    get:
+      operationId: getChatMessages
+      tags: [chat]
+      summary: Get all chat messages for a form session
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Messages list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a chat message about a form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "200":
+          description: AI response (streaming SSE)
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get summary stats for the dashboard
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/recent:
+    get:
+      operationId: getRecentForms
+      tags: [dashboard]
+      summary: Get recently analysed forms
+      responses:
+        "200":
+          description: Recent forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Form"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    Form:
+      type: object
+      required: [id, originalName, mimeType, status, createdAt]
+      properties:
+        id:
+          type: integer
+        originalName:
+          type: string
+        mimeType:
+          type: string
+        status:
+          type: string
+          enum: [pending, analyzing, done, error]
+        extractedText:
+          type: ["string", "null"]
+        formType:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    FormAnalysis:
+      type: object
+      required: [id, formId, createdAt]
+      properties:
+        id:
+          type: integer
+        formId:
+          type: integer
+        formTitle:
+          type: ["string", "null"]
+        formType:
+          type: ["string", "null"]
+        summary:
+          type: ["string", "null"]
+        fields:
+          type: ["string", "null"]
+        documentChecklist:
+          type: ["string", "null"]
+        commonMistakes:
+          type: ["string", "null"]
+        eligibility:
+          type: ["string", "null"]
+        submissionTips:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ChatMessage:
+      type: object
+      required: [id, formId, role, content, createdAt]
+      properties:
+        id:
+          type: integer
+        formId:
+          type: integer
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        createdAt:
+          type: string
+
+    ChatMessageInput:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+
+    DashboardStats:
+      type: object
+      required: [totalForms, analyzedForms, pendingForms, totalChats]
+      properties:
+        totalForms:
+          type: integer
+        analyzedForms:
+          type: integer
+        pendingForms:
+          type: integer
+        totalChats:
+          type: integer
