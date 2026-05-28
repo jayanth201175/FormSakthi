@@ -75,8 +75,20 @@ export default function FormDetail() {
   if (!form) return null;
 
   const parsedFields = analysis?.fields ? JSON.parse(analysis.fields) : [];
-  const parsedChecklist = analysis?.documentChecklist ? JSON.parse(analysis.documentChecklist) : [];
-  const parsedMistakes = analysis?.commonMistakes ? JSON.parse(analysis.commonMistakes) : [];
+  const rawChecklist = analysis?.documentChecklist ? JSON.parse(analysis.documentChecklist) : [];
+  const rawMistakes = analysis?.commonMistakes ? JSON.parse(analysis.commonMistakes) : [];
+
+  // Normalise checklist — AI sometimes returns objects {document, mandatory, notes}
+  const parsedChecklist: { label: string; mandatory?: boolean; notes?: string }[] = rawChecklist.map((item: any) => {
+    if (typeof item === "string") return { label: item };
+    return { label: item.document ?? item.name ?? String(item), mandatory: item.mandatory, notes: item.notes };
+  });
+
+  // Normalise mistakes — AI sometimes returns objects {mistake, tip} or similar
+  const parsedMistakes: string[] = rawMistakes.map((item: any) => {
+    if (typeof item === "string") return item;
+    return item.mistake ?? item.tip ?? item.description ?? JSON.stringify(item);
+  });
 
   return (
     <div className="container max-w-6xl mx-auto py-8 lg:py-12 px-4 space-y-8 min-h-screen">
@@ -258,7 +270,7 @@ export default function FormDetail() {
                     <CardContent>
                       {parsedChecklist.length > 0 ? (
                         <ul className="space-y-4">
-                          {parsedChecklist.map((doc: string, idx: number) => (
+                          {parsedChecklist.map((doc, idx) => (
                             <motion.li 
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
@@ -269,7 +281,15 @@ export default function FormDetail() {
                               <div className="h-6 w-6 rounded-md border-2 border-primary flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <div className="h-3 w-3 bg-primary rounded-sm opacity-0 hover:opacity-100 transition-opacity cursor-pointer"></div>
                               </div>
-                              <span className="text-lg text-foreground/90">{doc}</span>
+                              <div className="flex-1">
+                                <span className="text-lg text-foreground/90">{doc.label}</span>
+                                {doc.mandatory === false && (
+                                  <span className="ml-2 text-xs text-muted-foreground">(optional)</span>
+                                )}
+                                {doc.notes && (
+                                  <p className="text-sm text-muted-foreground mt-1">{doc.notes}</p>
+                                )}
+                              </div>
                             </motion.li>
                           ))}
                         </ul>
