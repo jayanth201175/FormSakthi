@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Send, User, Bot, Loader2 } from "lucide-react";
+import { Send, User, Sparkles, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useGetChatMessages, getGetChatMessagesQueryKey } from "@workspace/api-client-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ChatPanel({ formId }: { formId: number }) {
   const [inputValue, setInputValue] = useState("");
@@ -67,9 +68,7 @@ export default function ChatPanel({ formId }: { formId: number }) {
               if (data.content) {
                 setStreamContent(prev => prev + data.content);
               }
-              if (data.done) {
-                break;
-              }
+              if (data.done) break;
             } catch (e) {
               // ignore parse error
             }
@@ -86,64 +85,96 @@ export default function ChatPanel({ formId }: { formId: number }) {
   };
 
   return (
-    <div className="flex flex-col h-[500px] sm:h-[600px] border rounded-lg bg-card overflow-hidden">
-      <div className="p-4 border-b bg-muted/50">
-        <h3 className="font-semibold">AI Assistant</h3>
-        <p className="text-xs text-muted-foreground">Ask questions about this form</p>
-      </div>
+    <div className="flex flex-col h-[600px] glass-card rounded-[2rem] border-white/5 overflow-hidden shadow-2xl relative">
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
-      <div className="flex-1 overflow-y-auto p-4" ref={scrollRef}>
-        <div className="space-y-4">
-          {messages.length === 0 && !isLoading && (
-            <div className="text-center text-muted-foreground text-sm py-8">
-              No messages yet. Send a message to start chatting!
-            </div>
-          )}
-          
-          {messages.map((msg) => (
-            <div 
-              key={msg.id} 
-              className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}
-            >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'
-              }`}>
-                {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
-              </div>
-              <div className={`max-w-[80%] rounded-lg p-3 text-sm ${
-                msg.role === 'user' 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'bg-muted text-foreground'
-              }`}>
-                {msg.content}
-              </div>
-            </div>
-          ))}
-          
-          {isStreaming && (
-            <div className="flex gap-3">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-secondary text-secondary-foreground">
-                <Bot size={16} />
-              </div>
-              <div className="max-w-[80%] rounded-lg p-3 text-sm bg-muted text-foreground">
-                {streamContent || <Loader2 className="h-4 w-4 animate-spin" />}
-              </div>
-            </div>
-          )}
+      <div className="p-5 border-b border-white/5 bg-card/50 flex items-center justify-between backdrop-blur-xl z-10">
+        <div className="flex items-center gap-3">
+           <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 relative">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-card" />
+           </div>
+           <div>
+             <h3 className="font-bold font-outfit text-white">Sakthi AI</h3>
+             <p className="text-xs text-primary font-medium tracking-wide uppercase">Active Session</p>
+           </div>
         </div>
       </div>
       
-      <div className="p-4 border-t bg-card">
-        <form onSubmit={handleSend} className="flex gap-2">
+      <div className="flex-1 overflow-y-auto p-5 scroll-smooth" ref={scrollRef}>
+        <div className="space-y-6">
+          {messages.length === 0 && !isLoading && (
+            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-50 pt-20">
+              <Sparkles className="w-12 h-12 text-primary" />
+              <p className="text-sm font-medium">Ask me anything about this form.</p>
+            </div>
+          )}
+          
+          <AnimatePresence initial={false}>
+            {messages.map((msg) => (
+              <motion.div 
+                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                key={msg.id} 
+                className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}
+              >
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 border ${
+                  msg.role === 'user' 
+                    ? 'bg-muted border-border' 
+                    : 'bg-primary/20 text-primary border-primary/30 shadow-[0_0_10px_hsl(var(--primary)/0.2)]'
+                }`}>
+                  {msg.role === 'user' ? <User size={14} /> : <Sparkles size={14} />}
+                </div>
+                <div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed ${
+                  msg.role === 'user' 
+                    ? 'bg-muted/50 text-foreground border border-white/5 rounded-tr-sm' 
+                    : 'bg-primary/10 text-white border border-primary/20 rounded-tl-sm'
+                }`}>
+                  {msg.content}
+                </div>
+              </motion.div>
+            ))}
+            
+            {isStreaming && (
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex gap-3"
+              >
+                <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-primary/20 text-primary border border-primary/30 shadow-[0_0_10px_hsl(var(--primary)/0.2)]">
+                  <Sparkles size={14} className="animate-pulse" />
+                </div>
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm p-4 text-sm leading-relaxed bg-primary/10 text-white border border-primary/20 min-h-[52px]">
+                  {streamContent || (
+                    <div className="flex gap-1 items-center h-5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: '0.15s' }} />
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: '0.3s' }} />
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      
+      <div className="p-4 bg-card/80 backdrop-blur-xl border-t border-white/5 z-10">
+        <form onSubmit={handleSend} className="relative flex items-center">
           <Input 
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Type your message..."
+            placeholder="Ask Sakthi..."
             disabled={isStreaming}
-            data-testid="input-chat-message"
+            className="w-full bg-muted/30 border-white/10 h-12 rounded-full pl-6 pr-14 text-white focus-visible:ring-primary/50 focus-visible:border-primary/50 transition-all placeholder:text-muted-foreground"
           />
-          <Button type="submit" disabled={isStreaming || !inputValue.trim()} size="icon" data-testid="button-send-chat">
-            <Send className="h-4 w-4" />
+          <Button 
+            type="submit" 
+            disabled={isStreaming || !inputValue.trim()} 
+            size="icon" 
+            className="absolute right-1 w-10 h-10 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50"
+          >
+            <Send className="h-4 w-4 ml-0.5" />
           </Button>
         </form>
       </div>

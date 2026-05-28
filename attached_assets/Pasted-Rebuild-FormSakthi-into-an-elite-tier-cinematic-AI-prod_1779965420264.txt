@@ -1,0 +1,337 @@
+Rebuild FormSakthi into an elite-tier cinematic AI product experience.
+
+IMPORTANT:
+This is NOT a normal startup UI.
+This is NOT a generic SaaS dashboard.
+This is NOT a student project.
+
+The goal is:
+“Top 0.1% premium AI startup experience.”
+
+The final product should feel comparable to:
+- Linear
+- Vercel
+- Perplexity
+- Apple-level smoothness
+- futuristic AI startups
+- premium mobile-native experiences
+
+The UI should instantly create:
+“WOW, this feels expensive.”
+
+CORE PRODUCT:
+FormSakthi is an Indian AI paperwork assistant.
+
+Users upload photos or PDFs of Indian forms.
+AI analyzes the form and explains:
+- how to fill it
+- what documents are required
+- common mistakes
+- field-by-field guidance
+
+The app should feel:
+- intelligent
+- futuristic
+- cinematic
+- trustworthy
+- emotionally polished
+- deeply premium
+
+====================================================
+CRITICAL MOBILE-FIRST REQUIREMENTS
+====================================================
+
+The app MUST be optimized mobile-first.
+
+IMPORTANT:
+Current UI suffers from:
+- moving/overflowing text
+- unstable layouts
+- broken responsiveness
+- animation chaos
+- overlapping components
+
+Fix ALL mobile instability issues.
+
+Ensure:
+- no text overflow
+- no overlapping UI
+- no broken cards
+- no horizontal scrolling
+- no animation-induced layout shifts
+- no clipping
+- no unstable moving text
+- no jitter
+- no chaotic floating effects
+
+Animations must feel:
+- controlled
+- stable
+- elegant
+- smooth
+- responsive
+- touch-friendly
+
+Use:
+- responsive typography scaling
+- safe spacing system
+- proper max-width constraints
+- overflow protection
+- stable flex/grid layouts
+- motion-safe animations
+
+On mobile:
+- reduce animation intensity slightly
+- prioritize readability
+- maintain premium feel without chaos
+
+The app should feel:
+- native-app quality
+- smooth on Android phones
+- ultra-polished
+- premium
+- fast
+
+EVERY page must work perfectly on:
+- Android
+- portrait orientation
+- small screens
+- touch interactions
+
+====================================================
+VISUAL DIRECTION
+====================================================
+
+Style:
+- futuristic
+- cinematic
+- ultra-premium
+- minimal but emotionally impactful
+- sophisticated
+- intelligent
+- polished
+
+Use:
+- dark premium backgrounds
+- saffron/orange accent glows
+- deep navy/slate tones
+- cinematic gradients
+- elegant blur effects
+- layered depth
+
+Avoid:
+- generic Tailwind template look
+- childish animations
+- clutter
+- visual noise
+- over-designed layouts
+
+====================================================
+WORLD-CLASS MOTION DESIGN
+====================================================
+
+Use advanced motion principles.
+
+Animations should feel:
+- physically smooth
+- fluid
+- premium
+- intentional
+- addictive
+- alive
+
+Use:
+- Framer Motion
+- advanced easing curves
+- staggered reveals
+- GPU-optimized transforms
+- layered depth animation
+- ambient motion systems
+
+DO NOT overanimate.
+
+Everything should feel:
+- subtle
+- expensive
+- elegant
+
+====================================================
+HERO SECTION
+====================================================
+
+Create a cinematic landing experience with:
+- animated mesh gradients
+- ambient floating lighting
+- AI particle systems
+- layered parallax depth
+- animated spotlight effects
+- glowing typography
+- smooth staggered entrance animations
+
+Hero text should feel emotionally powerful.
+
+====================================================
+GLASSMORPHISM & DEPTH
+====================================================
+
+Use:
+- ultra-clean frosted cards
+- layered transparency
+- dynamic blur
+- glowing borders
+- realistic shadows
+- cinematic lighting
+
+Cards should feel tactile and alive.
+
+====================================================
+ADVANCED INTERACTIONS
+====================================================
+
+Add:
+- magnetic buttons
+- soft elastic hover physics
+- mouse-reactive lighting
+- floating card depth
+- intelligent hover transitions
+- smooth tab transitions
+- premium upload interactions
+
+====================================================
+AI FORM ANALYSIS EXPERIENCE
+====================================================
+
+When user uploads a form:
+
+Show:
+- cinematic upload transition
+- intelligent scanning beam
+- AI analysis choreography
+- neural-processing visualization
+- progressive reveal animations
+- confidence indicators
+- premium loading states
+
+The experience should feel:
+“An intelligent AI is actively understanding the document.”
+
+====================================================
+AI ASSISTANT EXPERIENCE
+====================================================
+
+Make the assistant feel alive.
+
+Add:
+- intelligent typing animation
+- smooth message reveal
+- glowing AI presence
+- subtle breathing motion
+- conversational polish
+
+AI responses should sound:
+- human
+- intelligent
+- reassuring
+- simple
+- trustworthy
+
+NOT robotic.
+
+====================================================
+FORM ANALYSIS PAGE
+====================================================
+
+Create a premium analysis experience showing:
+
+1. Form Detection
+- detected form type
+- confidence percentage
+- upload timestamp
+
+2. Required Documents
+- Aadhaar
+- PAN
+- Income Certificate
+- Passport Photo
+- etc.
+
+3. Field-by-Field Guidance
+For every field:
+- what to write
+- examples
+- mistakes to avoid
+
+4. Common Mistakes
+Show warning cards elegantly.
+
+5. AI Suggestions
+Helpful real-world advice.
+
+6. Interactive AI Chat
+Allow users to ask:
+- “What should I write here?”
+- “Is Aadhaar mandatory?”
+- “Can I use black pen?”
+
+====================================================
+SCROLL EXPERIENCE
+====================================================
+
+Add:
+- layered reveal animations
+- smooth viewport transitions
+- blur-to-focus effects
+- premium section choreography
+- cinematic scrolling rhythm
+
+====================================================
+MICROINTERACTIONS
+====================================================
+
+Every interaction should feel satisfying:
+- buttons
+- uploads
+- tabs
+- cards
+- toggles
+- chat bubbles
+- hover states
+
+====================================================
+PERFORMANCE
+====================================================
+
+Despite all visuals:
+- maintain smooth FPS
+- avoid lag
+- optimize heavily
+- use performant transforms
+- keep mobile smooth
+
+====================================================
+BRAND FEELING
+====================================================
+
+FormSakthi should emotionally communicate:
+- trust
+- intelligence
+- futuristic Indian innovation
+- simplicity
+- sophistication
+
+It should feel like:
+“India’s most premium AI paperwork assistant.”
+
+====================================================
+GOAL
+====================================================
+
+Create a visually unforgettable, cinematic, ultra-premium AI startup experience that feels world-class on BOTH desktop and mobile.
+
+The final product should feel:
+- heavily funded
+- professionally designed
+- emotionally polished
+- futuristic
+- addictive to use
+- production-ready
